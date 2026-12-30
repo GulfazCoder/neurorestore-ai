@@ -1,0 +1,20 @@
+# Core scientific & deep learning stack
+torch>=2.1.0
+torchvision>=0.16.0
+numpy>=1.24.0
+pandas>=2.0.0
+PyYAML>=6.0
+
+# Medical imaging & image processing
+nibabel>=5.1.0
+SimpleITK>=2.3.0
+Pillow>=10.0.0
+# Optional on Python 3.15+ (metrics.py includes a built-in PyTorch SSIM fallback)
+# scikit-image>=0.21.0
+
+# Visualization & dashboard
+matplotlib>=3.7.0
+streamlit>=1.30.0
+
+# Testing
+pytest>=7.4.0

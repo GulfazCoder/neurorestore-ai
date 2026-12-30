@@ -1,0 +1,23 @@
+# Data & Preprocessing Configuration
+dataset:
+  name: "brain-mri-demo"
+  version: "1.0"
+  source: "synthetic-phantom-or-local-manifest"
+  modality: "T1"
+  image_size: [128, 128]
+  normalization: "minmax_0_1"
+  preprocessing_version: "v1.0"
+
+splitting:
+  seed: 42
+  train_ratio: 0.70
+  val_ratio: 0.15
+  test_ratio: 0.15
+  group_by_subject: true
+
+masks:
+  seed: 42
+  pattern: "rectangular" # rectangular | irregular | central
+  min_ratio: 0.10
+  max_ratio: 0.30
+  num_strokes: 5

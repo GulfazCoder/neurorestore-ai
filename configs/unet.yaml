@@ -1,0 +1,46 @@
+# U-Net Inpainting Configurations (3 documented variants)
+model:
+  architecture: "unet"
+  in_channels: 2 # masked_image + binary_mask
+  out_channels: 1
+
+variants:
+  A:
+    description: "Compact U-Net with L1 loss and lr=1e-3"
+    base_channels: 32
+    depth: 4
+    lr: 0.001
+    batch_size: 8
+    epochs: 20
+    optimizer: "adam"
+    loss:
+      type: "l1"
+      masked_weight: 1.0
+      context_weight: 1.0
+    seed: 42
+  B:
+    description: "Medium U-Net with L1 loss and lr=3e-4"
+    base_channels: 48
+    depth: 4
+    lr: 0.0003
+    batch_size: 8
+    epochs: 25
+    optimizer: "adam"
+    loss:
+      type: "l1"
+      masked_weight: 1.0
+      context_weight: 1.0
+    seed: 42
+  C:
+    description: "Medium U-Net with masked-region weighted L1 + context preservation"
+    base_channels: 48
+    depth: 4
+    lr: 0.0001
+    batch_size: 4
+    epochs: 25
+    optimizer: "adamw"
+    loss:
+      type: "composite_l1"
+      masked_weight: 6.0
+      context_weight: 1.0
+    seed: 42

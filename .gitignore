@@ -1,0 +1,30 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+
+# Data & large artifacts (keep patient/restricted data and large weights out of Git)
+data/raw/
+data/processed/
+data/manifests/*.csv
+data/manifests/*.json
+checkpoints/*.pt
+checkpoints/*.pth
+experiments/*/
+!experiments/.gitkeep
+!checkpoints/.gitkeep
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/manifests/.gitkeep
+!reports/figures/.gitkeep
+!reports/tables/.gitkeep
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

@@ -1,0 +1,7 @@
+flask>=3.0
+numpy
+pillow
+# Optional (webui/inference.py falls back to neurorestore's built-in NumPy/PyTorch implementations)
+# opencv-python-headless
+# scikit-image
+# pydicom
